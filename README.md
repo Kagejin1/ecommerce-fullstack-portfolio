@@ -1,39 +1,56 @@
-# Project Starter Template
+# Ecommerce Monorepo (Java + React + PostgreSQL)
 
-Plantilla base para iniciar repositorios consistentes en GitHub.
+Proyecto base de ecommerce en un solo repositorio:
 
-## Que incluye
-- Estandares de Git y edicion (`.gitattributes`, `.editorconfig`, `.gitignore`).
-- Plantillas de colaboracion (PR e issues).
-- Workflow CI multi-stack en GitHub Actions.
-- Guia de contribucion y convencion de commits.
+- `backend/`: API REST con Spring Boot.
+- `frontend/`: UI con React + Vite.
+- `postgres`: base de datos levantada por Docker Compose.
 
-## CI incluido
-El workflow `.github/workflows/ci.yml` detecta automaticamente el stack por archivos:
-- Java/Maven: si existe `pom.xml`
-- Node.js: si existe `package.json`
-- Python: si existe `pyproject.toml` o `requirements.txt`
-- Docker: si existe `Dockerfile`
+## Requisitos
 
-## Como usar esta plantilla
-1. En GitHub, presiona **Use this template**.
-2. Crea el nuevo repo.
-3. Ajusta el `README.md` y variables del proyecto.
-4. Haz tu primer push y revisa Actions.
+- Docker Desktop (o Docker Engine + Compose plugin).
 
-## Convencion de commits
-Usa Conventional Commits:
-- `feat: ...`
-- `fix: ...`
-- `refactor: ...`
-- `test: ...`
-- `ci: ...`
-- `docs: ...`
-- `chore: ...`
+## Levantar el proyecto
 
-Ejemplo:
-`feat(auth): add jwt refresh endpoint`
+1. Opcional: copia variables base.
 
-## Notas
-- La parte "global" (estandares, PR/issues, convenciones) aplica a cualquier proyecto.
-- La parte "build/test" siempre depende del stack; por eso el workflow viene con jobs condicionales por tecnologia.
+```powershell
+copy .env.example .env
+```
+
+2. Construir y levantar todo.
+
+```powershell
+docker compose up --build
+```
+
+## URLs
+
+- Frontend: http://localhost:5173
+- Backend: `http://localhost:${BACKEND_PORT}/api/health` (por defecto `8080`)
+- Postgres: `localhost:5432` (`ecommerce` / `ecommerce` / `ecommerce` por defecto)
+
+## Endpoints backend
+
+- `GET /api/health`
+- `GET /api/products`
+- `POST /api/products`
+  - Body JSON: `{ "name": "Laptop", "price": 1200.00 }`
+
+## Apagar servicios
+
+```powershell
+docker compose down
+```
+
+Para apagar y borrar volumen de Postgres:
+
+```powershell
+docker compose down -v
+```
+
+Si `8080` esta ocupado, define otro puerto en `.env`:
+
+```powershell
+BACKEND_PORT=8081
+```
